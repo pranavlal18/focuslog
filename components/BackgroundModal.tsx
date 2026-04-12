@@ -1,5 +1,6 @@
 import React from "react";
 import { View, Text, StyleSheet, Modal, Pressable } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { THEME } from "../constants/theme";
 import { formatDuration } from "../utils/calculate";
 
@@ -23,7 +24,7 @@ export default function BackgroundModal({
       <View style={styles.overlay}>
         <View style={styles.card}>
           <View style={styles.iconContainer}>
-            <Text style={styles.iconText}>⏳</Text>
+            <Ionicons name="hourglass-outline" size={28} color={THEME.colors.focused} />
           </View>
 
           <Text style={styles.title}>Welcome back!</Text>
@@ -44,7 +45,7 @@ export default function BackgroundModal({
                 pressed && styles.pressed,
               ]}
             >
-              <Text style={styles.btnIcon}>🎯</Text>
+              <Ionicons name="checkmark-circle-outline" size={24} color={THEME.colors.focused} style={{ marginBottom: 6 }} />
               <Text style={[styles.btnText, { color: THEME.colors.focused }]}>
                 I was focused
               </Text>
@@ -58,7 +59,7 @@ export default function BackgroundModal({
                 pressed && styles.pressed,
               ]}
             >
-              <Text style={styles.btnIcon}>😵‍💫</Text>
+              <Ionicons name="close-circle-outline" size={24} color={THEME.colors.distracted} style={{ marginBottom: 6 }} />
               <Text style={[styles.btnText, { color: THEME.colors.distracted }]}>
                 I was distracted
               </Text>

@@ -4,21 +4,26 @@ import { StatusBar } from "expo-status-bar";
 import { View, StyleSheet } from "react-native";
 import {
   useFonts,
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_700Bold,
-} from "@expo-google-fonts/inter";
+  SpaceGrotesk_300Light,
+  SpaceGrotesk_400Regular,
+  SpaceGrotesk_500Medium,
+  SpaceGrotesk_600SemiBold,
+  SpaceGrotesk_700Bold,
+} from "@expo-google-fonts/space-grotesk";
 import * as SplashScreen from "expo-splash-screen";
 import { THEME } from "../constants/theme";
+import ErrorBoundary from "../components/ErrorBoundary";
 
 // Keep splash until fonts loaded
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
-    Inter_400Regular,
-    Inter_500Medium,
-    Inter_700Bold,
+    SpaceGrotesk_300Light,
+    SpaceGrotesk_400Regular,
+    SpaceGrotesk_500Medium,
+    SpaceGrotesk_600SemiBold,
+    SpaceGrotesk_700Bold,
   });
 
   const onLayoutRootView = useCallback(async () => {
@@ -30,16 +35,18 @@ export default function RootLayout() {
   if (!fontsLoaded) return null;
 
   return (
-    <View style={styles.container} onLayout={onLayoutRootView}>
-      <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: THEME.colors.background },
-          animation: "fade_from_bottom",
-        }}
-      />
-    </View>
+    <ErrorBoundary>
+      <View style={styles.container} onLayout={onLayoutRootView}>
+        <StatusBar style="dark" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: THEME.colors.background },
+            animation: "fade_from_bottom",
+          }}
+        />
+      </View>
+    </ErrorBoundary>
   );
 }
 
@@ -49,3 +56,4 @@ const styles = StyleSheet.create({
     backgroundColor: THEME.colors.background,
   },
 });
+

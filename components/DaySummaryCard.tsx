@@ -1,5 +1,6 @@
 import React from "react";
 import { View, Text, StyleSheet, Pressable } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { THEME } from "../constants/theme";
 import { Day } from "../types";
@@ -20,7 +21,12 @@ export default function DaySummaryCard({ day }: Props) {
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View style={styles.header}>
-        <Text style={styles.date}>{formatDate(day.date)}</Text>
+        <View style={styles.dateRow}>
+          <Text style={styles.date}>{formatDate(day.date)}</Text>
+          {day.goalHit && (
+            <MaterialCommunityIcons name="target" size={14} color={THEME.colors.gold} style={{ marginLeft: 4 }} />
+          )}
+        </View>
         <View style={styles.stats}>
           <View style={styles.stat}>
             <View style={[styles.statDot, { backgroundColor: THEME.colors.focused }]} />
@@ -62,6 +68,13 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: THEME.colors.text,
     fontFamily: THEME.fonts.medium,
+  },
+  dateRow: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  goalIcon: {
+    fontSize: 12,
   },
   stats: {
     flexDirection: "row",

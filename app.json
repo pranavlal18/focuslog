@@ -1,10 +1,32 @@
 {
   "expo": {
-    "name": "focuslog",
-    "slug": "focuslog",
+    "name": "AuraFocus",
+    "slug": "aurafocus",
     "version": "1.0.0",
-    "platforms": ["ios", "android", "web"],
-    "scheme": "focuslog",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "scheme": "aurafocus",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.aurafocus.app",
+      "privacyPolicyUrl": "https://aurafocus.app/privacy",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.aurafocus.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1A1A1B"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "privacyPolicyUrl": "https://aurafocus.app/privacy"
+    },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -12,18 +34,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
-    "ios": {
-      "supportsTablet": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      },
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "backgroundColor": "#1A1A1B"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -32,6 +43,22 @@
     "plugins": [
       "expo-router",
       "expo-font"
-    ]
+    ],
+    "updates": {
+      "url": "https://u.expo.dev/49764342-746c-4603-bed5-d4a2d92153af",
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "49764342-746c-4603-bed5-d4a2d92153af"
+      },
+      "router": {}
+    },
+    "owner": "pranavlal18"
   }
 }

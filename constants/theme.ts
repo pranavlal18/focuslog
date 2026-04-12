@@ -1,14 +1,28 @@
+export type RankConfig = {
+  colors: string[];
+  icon: string;
+  iconColor: string;
+};
+
 export const THEME = {
   colors: {
-    focused: "#10b981",    // Vibrant emerald green
-    distracted: "#ef4444", // Bright red
-    idle: "#64748b",       // Slate gray
-    background: "#020617", // Very dark navy/black
-    surface: "#0f172a",    // Slightly lighter card background
-    surfaceHighlight: "#1e293b", // For active states
-    text: "#f8fafc",       // Off-white
-    subtext: "#94a3b8",    // Muted slate
-    border: "#1e293b",     // Subtle border
+    background: "#F5F0E8", // Cream/Beige
+    primary: "#2A2420",    // Dark Brown/Black
+    secondary: "#D4C4A0",  // Muted gold/tan
+    surface: "#E8E0D0",    // Lighter tan for cards
+    surfaceHighlight: "#DDD5C5", // Pressed/highlighted surface
+    card: "#2A2420",       // High contrast card
+    text: "#2A2420",       // Dark text
+    textLight: "#F5F0E8",  // Light text for dark cards
+    subtext: "#8A7F6E",    // Muted slate/brown
+    border: "#D4C4A0",     // Subtle border
+    success: "#5EBF8A",    // Emerald green
+    gold: "#C9A84C",       // Trophy gold
+    distracted: "#EF4444", // Red
+    blob1: "#D4C4A0",
+    blob2: "#B5A882",
+    focused: "#5EBF8A",
+    idle: "#8A7F6E",
   },
   spacing: {
     xs: 4,
@@ -19,38 +33,37 @@ export const THEME = {
     xxl: 48,
   },
   borderRadius: {
-    sm: 8,
-    md: 12,
-    lg: 16,
-    xl: 24,
+    sm: 12,
+    md: 18,
+    lg: 24,
+    xl: 40,
     full: 9999,
   },
   fonts: {
-    regular: "Inter_400Regular",
-    medium: "Inter_500Medium",
-    bold: "Inter_700Bold",
+    regular: "SpaceGrotesk_400Regular",
+    medium: "SpaceGrotesk_500Medium",
+    bold: "SpaceGrotesk_700Bold",
   },
-  shadows: {
-    sm: {
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.2,
-      shadowRadius: 1.41,
-      elevation: 2,
+  ranks: {
+    Apprentice: {
+      colors: ["#BC8F8F", "#8B4513"],
+      icon: "school-outline",
+      iconColor: "#FFF5F5",
     },
-    md: {
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.25,
-      shadowRadius: 3.84,
-      elevation: 5,
+    "Focus Initiate": {
+      colors: ["#68D391", "#2F855A"],
+      icon: "leaf-outline",
+      iconColor: "#F0FFF4",
     },
-    glow: (color: string) => ({
-      shadowColor: color,
-      shadowOffset: { width: 0, height: 0 },
-      shadowOpacity: 0.4,
-      shadowRadius: 12,
-      elevation: 10,
-    }),
-  },
+    "Deep Work Practitioner": {
+      colors: ["#ECC94B", "#B7791F"],
+      icon: "flame-outline",
+      iconColor: "#FEF9C3",
+    },
+    "Zen Master": {
+      colors: ["#1A1A1A", "#4A3B30", "#1A1A1A"],
+      icon: "diamond-outline",
+      iconColor: "#ecc94b",
+    },
+  } as Record<string, RankConfig>
 };

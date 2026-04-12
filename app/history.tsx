@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, StyleSheet, FlatList } from "react-native";
+import { View, Text, StyleSheet, FlatList, Pressable } from "react-native";
+import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Rect, Line } from "react-native-svg";
+import { Ionicons } from "@expo/vector-icons";
 import { THEME } from "../constants/theme";
 import { useDayStore } from "../hooks/useDayStore";
 import { Day } from "../types";
@@ -93,7 +95,7 @@ export default function HistoryScreen() {
 
   const renderEmpty = () => (
     <View style={styles.emptyState}>
-      <Text style={styles.emptyIcon}>📊</Text>
+      <Ionicons name="stats-chart" size={64} color={THEME.colors.border} style={{ marginBottom: THEME.spacing.md }} />
       <Text style={styles.emptyTitle}>No days logged yet</Text>
       <Text style={styles.emptySubtitle}>
         Complete your first day to see your history here
@@ -104,7 +106,17 @@ export default function HistoryScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Your History</Text>
+        <View style={styles.headerTitleRow}>
+          <Text style={styles.title}>History</Text>
+          <Pressable
+            onPress={() => router.push("/insights")}
+            style={({ pressed }) => [styles.insightsBtn, pressed && { opacity: 0.6 }]}
+          >
+            <Ionicons name="flash" size={20} color={THEME.colors.focused} />
+            <Text style={styles.insightsBtnText}>Insights</Text>
+          </Pressable>
+        </View>
+        <Text style={styles.subtitle}>Track your long-term focus journey</Text>
       </View>
 
       {days.length === 0 && !loading ? (
@@ -131,12 +143,39 @@ const styles = StyleSheet.create({
   header: {
     paddingHorizontal: THEME.spacing.lg,
     paddingTop: THEME.spacing.md,
-    paddingBottom: THEME.spacing.md,
+    paddingBottom: THEME.spacing.lg,
+  },
+  headerTitleRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  insightsBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: THEME.colors.focused + "15",
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 12,
+    gap: 6,
+    borderWidth: 1,
+    borderColor: THEME.colors.focused + "30",
+  },
+  insightsBtnText: {
+    fontSize: 12,
+    color: THEME.colors.focused,
+    fontFamily: THEME.fonts.bold,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     color: THEME.colors.text,
     fontFamily: THEME.fonts.bold,
+  },
+  subtitle: {
+    fontSize: 13,
+    color: THEME.colors.subtext,
+    fontFamily: THEME.fonts.regular,
+    marginTop: 4,
   },
   chartContainer: {
     backgroundColor: THEME.colors.surface,
@@ -181,10 +220,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: THEME.spacing.xxl,
-  },
-  emptyIcon: {
-    fontSize: 48,
-    marginBottom: THEME.spacing.md,
   },
   emptyTitle: {
     fontSize: 20,

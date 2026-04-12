@@ -15,9 +15,16 @@ import { formatTimeDisplay } from "../utils/calculate";
 type Props = {
   elapsedTime: number; // ms
   status: TimerStatus;
+  nested?: boolean;
+  variant?: "v1" | "v2";
 };
 
-export default function TimerDisplay({ elapsedTime, status }: Props) {
+export default function TimerDisplay({ 
+  elapsedTime, 
+  status, 
+  nested = false,
+  variant = "v1"
+}: Props) {
   const pulse = useSharedValue(1);
   const glowOpacity = useSharedValue(0.3);
 
@@ -64,37 +71,54 @@ export default function TimerDisplay({ elapsedTime, status }: Props) {
     }
   };
 
-  const color = getColor();
+  const color = 
+    variant === "v2" 
+      ? (status === "distracted" ? THEME.colors.distracted : THEME.colors.textLight) 
+      : getColor();
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, nested && styles.nestedContainer, variant === "v2" && styles.v2Container]}>
       {/* Glow ring behind the timer */}
-      <Animated.View
-        style={[
-          styles.glowRing,
-          glowStyle,
-          {
-            borderColor: color,
-            shadowColor: color,
-          },
-        ]}
-      />
+      {!nested && variant === "v1" && (
+        <Animated.View
+          style={[
+            styles.glowRing,
+            glowStyle,
+            {
+              borderColor: color,
+              shadowColor: color,
+            },
+          ]}
+        />
+      )}
 
       {/* Inner ring */}
-      <View style={[styles.innerRing, { borderColor: color + "40" }]}>
+      <View style={[
+        styles.innerRing, 
+        { borderColor: (nested || variant === "v2") ? "transparent" : color + "40" },
+        (nested || variant === "v2") && styles.nestedInnerRing,
+        variant === "v2" && styles.v2InnerRing
+      ]}>
         <Animated.View style={animatedStyle}>
-          <Text style={[styles.time, { color }]}>
+          <Text style={[
+            styles.time, 
+            { color }, 
+            nested && styles.nestedTime,
+            variant === "v2" && styles.v2Time
+          ]}>
             {formatTimeDisplay(elapsedTime)}
           </Text>
         </Animated.View>
 
-        <Text style={styles.label}>
-          {status === "focused"
-            ? "current session"
-            : status === "distracted"
-            ? "time wasted"
-            : "ready"}
-        </Text>
+        {variant === "v1" && (
+          <Text style={[styles.label, nested && styles.nestedLabel]}>
+            {status === "focused"
+              ? "current session"
+              : status === "distracted"
+              ? "time wasted"
+              : "ready"}
+          </Text>
+        )}
       </View>
     </View>
   );
@@ -133,6 +157,9 @@ const styles = StyleSheet.create({
     fontFamily: THEME.fonts.bold,
     letterSpacing: 2,
   },
+  nestedTime: {
+    fontSize: 56,
+  },
   label: {
     fontSize: 12,
     color: THEME.colors.subtext,
@@ -140,5 +167,33 @@ const styles = StyleSheet.create({
     marginTop: 4,
     textTransform: "uppercase",
     letterSpacing: 2,
+  },
+  nestedLabel: {
+    fontSize: 10,
+    marginTop: 0,
+    opacity: 0.8,
+  },
+  nestedContainer: {
+    height: "auto",
+    width: "auto",
+  },
+  v2Container: {
+    height: "auto",
+    width: "auto",
+    alignSelf: "flex-start",
+  },
+  nestedInnerRing: {
+    backgroundColor: "transparent",
+    borderWidth: 0,
+    height: "auto",
+    width: "auto",
+  },
+  v2InnerRing: {
+    alignItems: "flex-start",
+  },
+  v2Time: {
+    fontSize: 42,
+    letterSpacing: -2,
+    fontFamily: THEME.fonts.bold,
   },
 });
